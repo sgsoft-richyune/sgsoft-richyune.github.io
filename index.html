@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATELIER ROOM | 스페셜티 로스터리 카페 & 베이커리</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans KR, Noto Serif KR, Cormorant Garamond -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Sans+KR:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    maxWidth: {
+                        'desktop': '1440px',
+                    },
+                    colors: {
+                        beige: {
+                            DEFAULT: '#F7F3EE',
+                            50: '#FCFAF8',
+                            100: '#F7F3EE',
+                            200: '#ECE4DA',
+                            300: '#DECDBB',
+                        },
+                        forest: {
+                            DEFAULT: '#1E3A2F',
+                            700: '#274B3D',
+                            800: '#1E3A2F',
+                            900: '#142820',
+                        },
+                        espresso: {
+                            DEFAULT: '#3B2A20',
+                            500: '#7D6353',
+                            600: '#614A3C',
+                            700: '#4C382C',
+                            800: '#3B2A20',
+                            900: '#261A14',
+                        },
+                        sand: {
+                            DEFAULT: '#C4A484',
+                            light: '#D9C1A7',
+                            dark: '#A68666',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Noto Sans KR"', 'sans-serif'],
+                        serif: ['"Noto Serif KR"', 'serif'],
+                        display: ['"Cormorant Garamond"', 'serif'],
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(59, 42, 32, 0.08)',
+                        'card-hover': '0 20px 50px -12px rgba(30, 58, 47, 0.14)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 데스크톱 스크롤 리빌 애니메이션 */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* 히어로 비주얼 미세 패턴 */
+        .hero-pattern {
+            background-image: radial-gradient(rgba(196, 164, 132, 0.22) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        /* 커스텀 스크롤바 (PC) */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F7F3EE;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C4A484;
+            border-radius: 9999px;
+            border: 2px solid #F7F3EE;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #1E3A2F;
+        }
+    </style>
+</head>
+<body class="bg-beige text-espresso antialiased selection:bg-forest selection:text-beige">
+
+    <!-- 1. 상단 고정 헤더 (Desktop Navbar) -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-beige/90 backdrop-blur-md border-b border-espresso/10">
+        <div class="max-w-desktop mx-auto px-8 lg:px-12 xl:px-16">
+            <div class="flex items-center justify-between h-24">
+                <!-- 좌측 브랜드 로고 -->
+                <a href="#hero" class="flex items-center gap-3.5 group">
+                    <div class="w-10 h-10 rounded-full bg-forest text-beige flex items-center justify-center font-display font-bold text-xl tracking-wider transition-transform duration-300 group-hover:scale-105">
+                        A
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-display font-bold text-2xl leading-none tracking-[0.14em] text-forest">ATELIER ROOM</span>
+                        <span class="text-[11px] font-medium tracking-[0.18em] text-espresso-500 mt-1">스페셜티 로스터리 & 베이커리</span>
+                    </div>
+                </a>
+
+                <!-- 중앙 가로형 메뉴 -->
+                <nav class="hidden lg:flex items-center gap-10 text-[15px] font-medium text-espresso-700">
+                    <a href="#story" class="hover:text-forest transition-colors py-2 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-sand hover:after:w-full after:transition-all">브랜드 스토리</a>
+                    <a href="#menu" class="hover:text-forest transition-colors py-2 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-sand hover:after:w-full after:transition-all">시그니처 메뉴</a>
+                    <a href="#space" class="hover:text-forest transition-colors py-2 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-sand hover:after:w-full after:transition-all">공간 소개</a>
+                    <a href="#reservation" class="hover:text-forest transition-colors py-2 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-sand hover:after:w-full after:transition-all">예약 안내</a>
+                    <a href="#location" class="hover:text-forest transition-colors py-2 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-sand hover:after:w-full after:transition-all">오시는 길</a>
+                </nav>
+
+                <!-- 우측 CTA 버튼 -->
+                <div class="flex items-center gap-4">
+                    <a href="#reservation" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-forest text-beige text-sm font-medium tracking-wide hover:bg-forest-900 transition-all duration-300 shadow-sm hover:shadow-lg hover:-translate-y-0.5">
+                        <span>테이블 예약하기</span>
+                        <svg class="w-4 h-4 text-sand-light" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. 풀 와이드 스플릿 히어로 섹션 (Split Hero) -->
+    <section id="hero" class="relative pt-24 min-h-screen flex items-center overflow-hidden bg-beige">
+        <div class="max-w-desktop w-full mx-auto px-8 lg:px-12 xl:px-16 py-12 lg:py-16">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 xl:gap-16 items-center">
+                <!-- 좌측: 감성적인 메인 카피 & 버튼 -->
+                <div class="lg:col-span-6 space-y-8">
+                    <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-beige-200/80 border border-sand/40 text-forest text-xs font-semibold tracking-[0.18em] uppercase">
+                        <span class="w-2 h-2 rounded-full bg-sand"></span>
+                        Specialty Roastery & Artisan Bakery
+                    </div>
+
+                    <h1 class="font-serif text-5xl xl:text-[64px] font-bold text-espresso-900 leading-[1.2] tracking-tight">
+                        오늘의 쉼표,<br>
+                        <span class="text-forest">아틀리에 룸</span>에서
+                    </h1>
+
+                    <p class="text-lg xl:text-xl text-espresso-600 leading-relaxed max-w-xl font-light">
+                        매일 아침 소량으로 로스팅하는 싱글 오리진 스페셜티 커피와 24시간 천연 발효종으로 구워낸 베이커리. 당신의 하루에 가장 따뜻한 여운을 남깁니다.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <a href="#menu" class="px-9 py-4 rounded-full bg-forest text-beige font-medium text-[15px] hover:bg-forest-900 transition-all duration-300 shadow-soft hover:shadow-card-hover hover:-translate-y-0.5">
+                            메뉴 보기
+                        </a>
+                        <a href="#reservation" class="px-9 py-4 rounded-full bg-transparent border-2 border-espresso/20 text-espresso font-medium text-[15px] hover:border-forest hover:text-forest transition-all duration-300">
+                            예약하기
+                        </a>
+                    </div>
+
+                    <!-- 하단 신뢰 지표 바 -->
+                    <div class="pt-10 border-t border-espresso/10 flex items-center gap-10 text-sm text-espresso-600">
+                        <div>
+                            <p class="font-display text-2xl font-bold text-forest">09:30</p>
+                            <p class="mt-0.5">매일 첫 로스팅</p>
+                        </div>
+                        <div class="w-px h-8 bg-espresso/15"></div>
+                        <div>
+                            <p class="font-display text-2xl font-bold text-forest">100%</p>
+                            <p class="mt-0.5">스페셜티 생두 사용</p>
+                        </div>
+                        <div class="w-px h-8 bg-espresso/15"></div>
+                        <div>
+                            <p class="font-display text-2xl font-bold text-forest">24H</p>
+                            <p class="mt-0.5">르방 천연 발효</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 우측: 고해상도 비주얼 영역 + 오픈 시간/위치 요약 카드 -->
+                <div class="lg:col-span-6 relative">
+                    <div class="relative rounded-[2.5rem] overflow-hidden shadow-2xl aspect-[4/4.3] bg-forest hero-pattern border border-sand/30">
+                        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1400&q=85"
+                             onerror="this.onerror=null; this.src='https://placehold.co/1200x1300/1E3A2F/F7F3EE?text=ATELIER+ROOM';"
+                             alt="아틀리에 룸 스페셜티 커피와 로스팅"
+                             class="w-full h-full object-cover opacity-90 hover:scale-105 transition-transform duration-1000">
+                        <div class="absolute inset-0 bg-gradient-to-t from-forest-900/75 via-transparent to-espresso-900/15"></div>
+
+                        <!-- 우측 상단 장식 SVG 배지 -->
+                        <div class="absolute top-6 right-6 w-20 h-20 rounded-full bg-beige/90 backdrop-blur-md flex items-center justify-center shadow-lg border border-sand/50">
+                            <svg class="w-10 h-10 text-forest" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M18 24h24v16a12 12 0 01-24 0V24z"/>
+                                <path d="M42 28h4a6 6 0 010 12h-4"/>
+                                <path d="M24 14c0 3 2 4 2 6M32 12c0 3 2 4 2 6M40 14c0 3 2 4 2 6" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+
+                        <!-- 하단 오버레이: 오픈 시간 / 위치 요약 카드 -->
+                        <div class="absolute bottom-6 left-6 right-6 bg-beige/95 backdrop-blur-md rounded-2xl p-6 shadow-xl border border-sand/30 flex items-center justify-between gap-6">
+                            <div class="space-y-1">
+                                <p class="text-[11px] font-bold tracking-[0.2em] text-sand-dark uppercase">Open Hours</p>
+                                <p class="font-serif font-semibold text-espresso-900 text-base">화 – 일 10:00 ~ 21:30</p>
+                                <p class="text-xs text-espresso-500">매주 월요일 정기 휴무 (라스트 오더 21:00)</p>
+                            </div>
+                            <div class="h-12 w-px bg-espresso/15 hidden sm:block"></div>
+                            <div class="space-y-1 text-right hidden sm:block">
+                                <p class="text-[11px] font-bold tracking-[0.2em] text-sand-dark uppercase">Location</p>
+                                <p class="font-serif font-semibold text-espresso-900 text-base">서울숲2길 42-1</p>
+                                <p class="text-xs text-espresso-500">성수역 8번 출구 도보 6분</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. 브랜드 스토리 (2단 가로 레이아웃) -->
+    <section id="story" class="py-28 xl:py-36 bg-beige-50 border-t border-espresso/5">
+        <div class="max-w-desktop mx-auto px-8 lg:px-12 xl:px-16">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 xl:gap-24 items-center reveal">
+                <!-- 좌측: 이미지/그래픽 카드 -->
+                <div class="lg:col-span-6 relative">
+                    <div class="rounded-[2rem] overflow-hidden shadow-soft aspect-[5/4] bg-beige-200 border border-sand/30">
+                        <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=1200&q=85"
+                             onerror="this.onerror=null; this.src='https://placehold.co/1200x960/ECE4DA/3B2A20?text=Coffee+Roasting';"
+                             alt="장인의 로스팅 철학"
+                             class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <!-- 플로팅 인용 카드 -->
+                    <div class="hidden xl:block absolute -bottom-10 -right-10 bg-forest text-beige p-8 rounded-2xl shadow-2xl max-w-sm border border-sand/20">
+                        <p class="font-display text-4xl text-sand leading-none mb-2">“</p>
+                        <p class="font-serif text-sm leading-relaxed text-beige-100">
+                            좋은 생두는 억지로 꾸미지 않아도 본연의 향과 단맛을 온전히 품고 있습니다. 우리는 그 균형을 찾는 작업을 합니다.
+                        </p>
+                        <p class="text-xs text-sand-light mt-4 font-medium">— Head Roaster 김도현</p>
+                    </div>
+                </div>
+
+                <!-- 우측: 로스팅 철학 및 3가지 핵심 수치 -->
+                <div class="lg:col-span-6 space-y-8">
+                    <div>
+                        <p class="text-xs font-bold tracking-[0.22em] text-sand-dark uppercase mb-3">Brand Story</p>
+                        <h2 class="font-serif text-4xl xl:text-[42px] font-bold text-espresso-900 leading-snug">
+                            한 잔의 커피가 완성되기까지<br>타협하지 않는 시간의 밀도
+                        </h2>
+                    </div>
+
+                    <div class="space-y-5 text-espresso-600 leading-[1.85] text-[16px]">
+                        <p>
+                            <strong class="text-forest font-semibold">아틀리에 룸(Atelier Room)</strong>은 커피와 빵을 하나의 공예품처럼 다루는 작업실에서 출발했습니다. 전 세계 12개 농장과의 다이렉트 트레이드(Direct Trade)로 엄선한 상위 1% 스페셜티 생두만을 매장으로 직송합니다.
+                        </p>
+                        <p>
+                            매일 아침 매장 내 로스터리 룸에서 소량 마이크로 배치로 볶아낸 원두는 산미의 화사함과 묵직한 단맛의 조화를 극대화합니다. 프랑스산 발효 버터와 천연 르방으로 구워낸 베이커리와 함께 완벽한 페어링을 경험해 보세요.
+                        </p>
+                    </div>
+
+                    <!-- 3가지 핵심 수치 카드 -->
+                    <div class="grid grid-cols-3 gap-6 pt-6 border-t border-espresso/10">
+                        <div class="p-5 rounded-2xl bg-beige border border-sand/30 hover:border-forest/40 transition-colors">
+                            <p class="font-display text-4xl font-bold text-forest">14<span class="text-xl text-sand-dark ml-0.5">년</span></p>
+                            <p class="text-sm font-semibold text-espresso-900 mt-2">로스팅 경력</p>
+                            <p class="text-xs text-espresso-500 mt-1">Q-Grader 직접 감별</p>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-beige border border-sand/30 hover:border-forest/40 transition-colors">
+                            <p class="font-display text-4xl font-bold text-forest">12<span class="text-xl text-sand-dark ml-0.5">+</span></p>
+                            <p class="text-sm font-semibold text-espresso-900 mt-2">싱글 오리진 원두</p>
+                            <p class="text-xs text-espresso-500 mt-1">시즌별 산지 직거래</p>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-beige border border-sand/30 hover:border-forest/40 transition-colors">
+                            <p class="font-display text-4xl font-bold text-forest">24<span class="text-xl text-sand-dark ml-0.5">H</span></p>
+                            <p class="text-sm font-semibold text-espresso-900 mt-2">천연 발효종</p>
+                            <p class="text-xs text-espresso-500 mt-1">매일 아침 매장 굽기</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. 시그니처 메뉴 (PC 4열 그리드 + 카테고리 필터) -->
+    <section id="menu" class="py-28 xl:py-36 bg-beige border-t border-espresso/5">
+        <div class="max-w-desktop mx-auto px-8 lg:px-12 xl:px-16">
+            <!-- 섹션 헤더 & 필터 탭 -->
+            <div class="flex flex-col xl:flex-row xl:items-end justify-between gap-8 mb-14 reveal">
+                <div>
+                    <p class="text-xs font-bold tracking-[0.22em] text-sand-dark uppercase mb-3">Signature Menu</p>
+                    <h2 class="font-serif text-4xl xl:text-[42px] font-bold text-espresso-900">계절의 결을 담은 메뉴</h2>
+                    <p class="text-espresso-600 mt-3 text-[16px]">카테고리를 선택하여 아틀리에 룸의 대표 메뉴들을 확인해 보세요.</p>
+                </div>
+
+                <!-- 실시간 필터링 탭 버튼 -->
+                <div class="flex flex-wrap items-center gap-2.5" role="tablist">
+                    <button type="button" data-filter="all" class="menu-tab px-6 py-3 rounded-full text-sm font-medium transition-all duration-300 bg-forest text-beige shadow-sm">
+                        전체
+                    </button>
+                    <button type="button" data-filter="coffee" class="menu-tab px-6 py-3 rounded-full text-sm font-medium transition-all duration-300 bg-beige-50 text-espresso-700 border border-espresso/15 hover:border-forest hover:text-forest">
+                        스페셜티 커피
+                    </button>
+                    <button type="button" data-filter="beverage" class="menu-tab px-6 py-3 rounded-full text-sm font-medium transition-all duration-300 bg-beige-50 text-espresso-700 border border-espresso/15 hover:border-forest hover:text-forest">
+                        시그니처 음료
+                    </button>
+                    <button type="button" data-filter="bakery" class="menu-tab px-6 py-3 rounded-full text-sm font-medium transition-all duration-300 bg-beige-50 text-espresso-700 border border-espresso/15 hover:border-forest hover:text-forest">
+                        베이커리
+                    </button>
+                </div>
+            </div>
+
+            <!-- PC 4열 메뉴 그리드 -->
+            <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-7 reveal">
+                <!-- 메뉴 1 -->
+                <article class="menu-card bg-beige-50 rounded-3xl overflow-hidden border border-espresso/10 shadow-soft hover:shadow-card-hover hover:-translate-y-2 transition-all duration-300 flex flex-col" data-category="coffee">
+                    <div class="aspect-[4/3] overflow-hidden bg-beige-200 relative">
+                        <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80"
+                             onerror="this.onerror=null; this.src='https://placehold.co/800x600/ECE4DA/3B2A20?text=Nutty+Latte';"
+                             alt="아틀리에 너티 라떼" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-forest/90 backdrop-blur-sm text-beige text-[11px] font-semibold tracking-wider">BEST</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <p class="font-display text-sm text-sand-dark tracking-wider uppercase">Atelier Nutty Latte</p>
+                        <h3 class="font-serif text-lg font-bold text-espresso-900 mt-1">아틀리에 너티 라떼</h3>
+                        <p class="text-sm text-espresso-600 leading-relaxed mt-3 mb-5 flex-1">수제 마카다미아 크림과 진한 에스프레소가 어우러진 고소하고 부드러운 시그니처 라떼.</p>
+                        <div class="pt-4 border-t border-espresso/10 flex items-center justify-between">
+                            <span class="font-serif font-bold text-forest text-lg">6,200원</span>
+                            <span class="text-xs text-espresso-500 font-medium">ICE / HOT</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 메뉴 2 -->
+                <article class="menu-card bg-beige-50 rounded-3xl overflow-hidden border border-espresso/10 shadow-soft hover:shadow-card-hover hover:-translate-y-2 transition-all duration-300 flex flex-col" data-category="coffee">
+                    <div class="aspect-[4/3] overflow-hidden bg-beige-200 relative">
+                        <img src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&w=800&q=80"
+                             onerror="this.onerror=null; this.src='https://placehold.co/800x600/ECE4DA/3B2A20?text=Single+Origin';"
+                             alt="싱글 오리진 핸드드립" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <p class="font-display text-sm text-sand-dark tracking-wider uppercase">Single Origin Pour Over</p>
+                        <h3 class="font-serif text-lg font-bold text-espresso-900 mt-1">싱글 오리진 핸드드립</h3>
+                        <p class="text-sm text-espresso-600 leading-relaxed mt-3 mb-5 flex-1">에티오피아, 콜롬비아 등 시즌별 원두의 화사한 산미와 여운을 깔끔하게 추출한 필터 커피.</p>
+                        <div class="pt-4 border-t border-espresso/10 flex items-center justify-between">
+                            <span class="font-serif font-bold text-forest text-lg">6,800원</span>
+                            <span class="text-xs text-espresso-500 font-medium">ICE / HOT</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 메뉴 3 -->
+                <article class="menu-card bg-beige-50 rounded-3xl overflow-hidden border border-espresso/10 shadow-soft hover:shadow-card-hover hover:-translate-y-2 transition-all duration-300 flex flex-col" data-category="coffee">
+                    <div class="aspect-[4/3] overflow-hidden bg-beige-200 relative">
+                        <img src="https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=800&q=80"
+                             onerror="this.onerror=null; this.src='https://placehold.co/800x600/ECE4DA/3B2A20?text=Cold+Brew';"
+                             alt="시그니처 콜드브루" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <p class="font-display text-sm text-sand-dark tracking-wider uppercase">Velvet Cold Brew</p>
+                        <h3 class="font-serif text-lg font-bold text-espresso-900 mt-1">벨벳 콜드브루</h3>
+                        <p class="text-sm text-espresso-600 leading-relaxed mt-3 mb-5 flex-1">16시간 저온 추출하여 다크 초콜릿과 구운 헤이즐넛의 깊은 바디감을 살린 콜드브루.</p>
+                        <div class="pt-4 border-t border-espresso/10 flex items-center justify-between">
+                            <span class="font-serif font-bold text-forest text-lg">5,800원</span>
+                            <span class="text-xs text-espresso-500 font-medium">ICE ONLY</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 메뉴 4 -->
+                <article class="menu-card bg-beige-50 rounded-3xl overflow-hidden border border-espresso/10 shadow-soft hover:shadow-card-hover hover:-translate-y-2 transition-all duration-300 flex flex-col" data-category="beverage">
+                    <div class="aspect-[4/3] overflow-hidden bg-beige-200 relative">
+                        <img src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=800&q=80"
+                             onerror="this.onerror=null; this.src='https://placehold.co/800x600/ECE4DA/3B2A20?text=Matcha+Latte';"
+                             alt="제주 말차 크림 라떼" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-sand text-espresso-900 text-[11px] font-bold tracking-wider">NEW</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <p class="font-display text-sm text-sand-dark tracking-wider uppercase">Jeju Matcha Cream Latte</p>
+                        <h3 class="font-serif text-lg font-bold text-espresso-900 mt-1">제주 말차 크림 라떼</h3>
+                        <p class="text-sm text-espresso-600 leading-relaxed mt-3 mb-5 flex-1">첫물 제주 유기농 말차를 격불하여 쌉싸름하고 깊은 풍미에 달콤한 우유 거품을 올린 음료.</p>
+                        <div class="pt-4 border-t border-espresso/10 flex items-center justify-between">
+                            <span class="font-serif font-bold text-forest text-lg">6,500원</span>
+                            <span class="text-xs text-espresso-500 font-medium">ICE / HOT</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 메뉴 5 -->
+                <article class="menu-card bg-beige-50 rounded-3xl overflow-hidden border border-espresso/10 shadow-soft hover:shadow-card-hover hover:-translate-y-2 transition-all duration-300 flex flex-col" data-category="beverage">
+                    <div class="aspect-[4/3] overflow-hidden bg-beige-200 relative">
+                        <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=800&q=80"
+                             onerror="this.onerror=null; this.src='https://placehold.co/800x600/ECE4DA/3B2A20?text=Yuzu+Ade';"
+                             alt="유자 로즈마리 에이드" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <p class="font-display text-sm text-sand-dark tracking-wider uppercase">Yuzu Rosemary Ade</p>
+                        <h3 class="font-serif text-lg font-bold text-espresso-900 mt-1">유자 로즈마리 에이드</h3>
+                        <p class="text-sm text-espresso-600 leading-relaxed mt-3 mb-5 flex-1">고흥 유자청과 직접 기른 생 로즈마리 허브가 어우러져 청량하게 즐기는 수제 에이드.</p>
+                        <div class="pt-4 border-t border-espresso/10 flex items-center justify-between">
+                            <span class="font-serif font-bold text-forest text-lg">6,000원</span>
+                            <span class="text-xs text-espresso-500 font-medium">ICE ONLY</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 메뉴 6 -->
+                <article class="menu-card bg-beige-50 rounded-3xl overflow-hidden border border-espresso/10 shadow-soft hover:shadow-card-hover hover:-translate-y-2 transition-all duration-300 flex flex-col" data-category="bakery">
+                    <div class="aspect-[4/3] overflow-hidden bg-beige-200 relative">
+                        <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=800&q=80"
+                             onerror="this.onerror=null; this.src='https://placehold.co/800x600/ECE4DA/3B2A20?text=Croissant';"
+                             alt="프렌치 버터 크루아상" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-forest/90 backdrop-blur-sm text-beige text-[11px] font-semibold tracking-wider">BEST</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <p class="font-display text-sm text-sand-dark tracking-wider uppercase">French Butter Croissant</p>
+                        <h3 class="font-serif text-lg font-bold text-espresso-900 mt-1">프렌치 버터 크루아상</h3>
+                        <p class="text-sm text-espresso-600 leading-relaxed mt-3 mb-5 flex-1">고급 발효 버터로 겹겹이 결을 살려 겉은 바삭하고 속은 촉촉하게 구워낸 정통 크루아상.</p>
+                        <div class="pt-4 border-t border-espresso/10 flex items-center justify-between">
+                            <span class="font-serif font-bold text-forest text-lg">4,800원</span>
+                            <span class="text-xs text-espresso-500 font-medium">DAILY FRESH</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 메뉴 7 -->
+                <article class="menu-card bg-beige-50 rounded-3xl overflow-hidden border border-espresso/10 shadow-soft hover:shadow-card-hover hover:-translate-y-2 transition-all duration-300 flex flex-col" data-category="bakery">
+                    <div class="aspect-[4/3] overflow-hidden bg-beige-200 relative">
+                        <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80"
+                             onerror="this.onerror=null; this.src='https://placehold.co/800x600/ECE4DA/3B2A20?text=Campagne';"
+                             alt="무화과 호두 깜빠뉴" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <p class="font-display text-sm text-sand-dark tracking-wider uppercase">Fig Walnut Campagne</p>
+                        <h3 class="font-serif text-lg font-bold text-espresso-900 mt-1">무화과 호두 깜빠뉴</h3>
+                        <p class="text-sm text-espresso-600 leading-relaxed mt-3 mb-5 flex-1">천연 발효종 르방 반죽에 달콤한 건무화과와 구운 호두를 듬뿍 넣어 구운 건강한 식사빵.</p>
+                        <div class="pt-4 border-t border-espresso/10 flex items-center justify-between">
+                            <span class="font-serif font-bold text-forest text-lg">6,900원</span>
+                            <span class="text-xs text-espresso-500 font-medium">11:00 출고</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 메뉴 8 -->
+                <article class="menu-card bg-beige-50 rounded-3xl overflow-hidden border border-espresso/10 shadow-soft hover:shadow-card-hover hover:-translate-y-2 transition-all duration-300 flex flex-col" data-category="bakery">
+                    <div class="aspect-[4/3] overflow-hidden bg-beige-200 relative">
+                        <img src="https://images.unsplash.com/photo-1586985289688-ca3cf47d3e6e?auto=format&fit=crop&w=800&q=80"
+                             onerror="this.onerror=null; this.src='https://placehold.co/800x600/ECE4DA/3B2A20?text=Financier';"
+                             alt="솔티드 카라멜 휘낭시에" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <p class="font-display text-sm text-sand-dark tracking-wider uppercase">Salted Caramel Financier</p>
+                        <h3 class="font-serif text-lg font-bold text-espresso-900 mt-1">솔티드 카라멜 휘낭시에</h3>
+                        <p class="text-sm text-espresso-600 leading-relaxed mt-3 mb-5 flex-1">태운 버터의 풍미가 살아있는 구움과자 위에 수제 카라멜과 게랑드 소금을 더한 디저트.</p>
+                        <div class="pt-4 border-t border-espresso/10 flex items-center justify-between">
+                            <span class="font-serif font-bold text-forest text-lg">3,800원</span>
+                            <span class="text-xs text-espresso-500 font-medium">선물 패키지 가능</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. 공간 소개 (비대칭 매거진 그리드) -->
+    <section id="space" class="py-28 xl:py-36 bg-beige-50 border-t border-espresso/5">
+        <div class="max-w-desktop mx-auto px-8 lg:px-12 xl:px-16">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-14 gap-6 reveal">
+                <div>
+                    <p class="text-xs font-bold tracking-[0.22em] text-sand-dark uppercase mb-3">Our Space</p>
+                    <h2 class="font-serif text-4xl xl:text-[42px] font-bold text-espresso-900">빛과 나무, 향기가 머무는 공간</h2>
+                </div>
+                <p class="text-espresso-600 max-w-md text-[15px] leading-relaxed">
+                    목적에 맞게 머무실 수 있도록 1층 로스터리 바, 2층 북카페 라운지, 그리고 사계절을 품은 야외 테라스 존으로 공간을 구성했습니다.
+                </p>
+            </div>
+
+            <!-- 비대칭 매거진 그리드 -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 reveal">
+                <!-- 1층 로스터리 바 (큰 카드 - 7컬럼) -->
+                <div class="lg:col-span-7 relative rounded-[2rem] overflow-hidden shadow-soft group min-h-[460px] bg-forest">
+                    <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1400&q=85"
+                         onerror="this.onerror=null; this.src='https://placehold.co/1200x800/1E3A2F/F7F3EE?text=1F+Roastery+Bar';"
+                         alt="1층 로스터리 바"
+                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90">
+                    <div class="absolute inset-0 bg-gradient-to-t from-espresso-900/85 via-espresso-900/20 to-transparent"></div>
+                    <div class="absolute bottom-8 left-8 right-8 text-beige">
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-sand/90 text-espresso-900 text-xs font-bold tracking-wider mb-3">1F · ROASTERY BAR</span>
+                        <h3 class="font-serif text-3xl font-bold mb-2">1층 로스터리 바</h3>
+                        <p class="text-beige-100/90 text-sm leading-relaxed max-w-lg">
+                            바리스타의 핸드드립 추출 과정을 눈앞에서 감상하고, 갓 볶아낸 원두와 갓 구운 빵의 향기를 가장 가까이에서 느낄 수 있는 오픈 바 공간입니다.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 우측 상하 분할 (5컬럼) -->
+                <div class="lg:col-span-5 flex flex-col gap-7">
+                    <!-- 2층 라운지 & 북카페 -->
+                    <div class="relative rounded-[2rem] overflow-hidden shadow-soft group flex-1 min-h-[216px] bg-espresso">
+                        <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=1000&q=85"
+                             onerror="this.onerror=null; this.src='https://placehold.co/1000x600/3B2A20/F7F3EE?text=2F+Lounge+%26+Book+Cafe';"
+                             alt="2층 라운지 및 북카페"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90">
+                        <div class="absolute inset-0 bg-gradient-to-t from-espresso-900/85 via-espresso-900/20 to-transparent"></div>
+                        <div class="absolute bottom-6 left-7 right-7 text-beige">
+                            <span class="inline-block px-3 py-1 rounded-full bg-beige/20 backdrop-blur-sm border border-beige/30 text-beige text-[11px] font-semibold tracking-wider mb-2">2F · LOUNGE</span>
+                            <h3 class="font-serif text-2xl font-bold mb-1">2층 라운지 & 북카페</h3>
+                            <p class="text-beige-100/85 text-xs leading-relaxed">
+                                조용한 독서와 작업에 집중할 수 있는 넉넉한 원목 테이블과 콘센트 좌석.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 야외 테라스 존 -->
+                    <div class="relative rounded-[2rem] overflow-hidden shadow-soft group flex-1 min-h-[216px] bg-forest">
+                        <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1000&q=85"
+                             onerror="this.onerror=null; this.src='https://placehold.co/1000x600/1E3A2F/F7F3EE?text=Outdoor+Terrace';"
+                             alt="야외 테라스 존"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90">
+                        <div class="absolute inset-0 bg-gradient-to-t from-espresso-900/85 via-espresso-900/20 to-transparent"></div>
+                        <div class="absolute bottom-6 left-7 right-7 text-beige">
+                            <span class="inline-block px-3 py-1 rounded-full bg-beige/20 backdrop-blur-sm border border-beige/30 text-beige text-[11px] font-semibold tracking-wider mb-2">TERRACE · GARDEN</span>
+                            <h3 class="font-serif text-2xl font-bold mb-1">야외 테라스 존</h3>
+                            <p class="text-beige-100/85 text-xs leading-relaxed">
+                                선선한 바람과 햇살 아래 반려견과 함께 여유를 즐길 수 있는 가든 테라스.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. 예약 및 이용 안내 (2단 스플릿) -->
+    <section id="reservation" class="py-28 xl:py-36 bg-forest text-beige relative overflow-hidden">
+        <div id="location" class="max-w-desktop mx-auto px-8 lg:px-12 xl:px-16 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-14 xl:gap-20 items-start reveal">
+                <!-- 좌측: 영업시간, 주소, 주차, 단체 예약 안내 -->
+                <div class="lg:col-span-5 space-y-10">
+                    <div>
+                        <p class="text-xs font-bold tracking-[0.22em] text-sand-light uppercase mb-3">Reservation & Info</p>
+                        <h2 class="font-serif text-4xl xl:text-[42px] font-bold leading-snug">예약 및 이용 안내</h2>
+                        <p class="text-beige-200/90 mt-4 leading-relaxed text-[15px]">
+                            주말 및 공휴일 오후 시간대에는 대기가 발생할 수 있습니다. 미리 테이블을 예약하시면 원하시는 좌석으로 편안하게 안내해 드립니다.
+                        </p>
+                    </div>
+
+                    <div class="space-y-6 pt-2">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-forest-700/80 border border-sand/20 flex items-center justify-center shrink-0 text-sand-light">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-beige text-base mb-1">영업시간</h3>
+                                <p class="text-sm text-beige-200/85">화요일 – 일요일: 10:00 – 21:30 (라스트 오더 21:00)</p>
+                                <p class="text-xs text-sand-light/90 mt-1">매주 월요일 정기 휴무</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-forest-700/80 border border-sand/20 flex items-center justify-center shrink-0 text-sand-light">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-beige text-base mb-1">주소</h3>
+                                <p class="text-sm text-beige-200/85">서울특별시 성동구 서울숲2길 42-1, 1층~2층</p>
+                                <p class="text-xs text-beige-300/75 mt-1">수인분당선 서울숲역 5번 출구 도보 5분</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-forest-700/80 border border-sand/20 flex items-center justify-center shrink-0 text-sand-light">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 13l4 4L19 7"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-beige text-base mb-1">주차 및 편의시설</h3>
+                                <p class="text-sm text-beige-200/85">건물 뒤편 전용 주차장 4대 (최초 1시간 30분 무료)</p>
+                                <p class="text-xs text-beige-300/75 mt-1">야외 테라스 반려견 동반 가능 · 2층 전 좌석 와이파이</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-forest-700/80 border border-sand/20 flex items-center justify-center shrink-0 text-sand-light">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-beige text-base mb-1">단체 예약 및 케이터링</h3>
+                                <p class="text-sm text-beige-200/85">8인 이상 단체 대관 및 원두/베이커리 납품 문의</p>
+                                <p class="text-xs text-sand-light mt-1">02-1234-5678 · hello@atelierroom.kr</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 우측: 실제 동작하는 예약 폼 -->
+                <div class="lg:col-span-7 bg-beige text-espresso rounded-[2rem] p-8 xl:p-12 shadow-2xl border border-sand/30">
+                    <div class="mb-8">
+                        <h3 class="font-serif text-2xl xl:text-3xl font-bold text-espresso-900">온라인 테이블 예약</h3>
+                        <p class="text-sm text-espresso-500 mt-1.5">모든 필수 항목(*)을 입력해 주시면 확인 후 문자로 확정 안내를 드립니다.</p>
+                    </div>
+
+                    <form id="reservation-form" class="space-y-5" novalidate>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="res-name" class="block text-sm font-semibold text-espresso-800 mb-2">이름 <span class="text-sand-dark">*</span></label>
+                                <input type="text" id="res-name" placeholder="예: 김민수"
+                                       class="w-full px-4 py-3.5 rounded-xl bg-beige-50 border border-espresso/15 focus:outline-none focus:ring-2 focus:ring-forest text-sm transition-shadow">
+                                <p id="err-name" class="hidden text-xs text-red-600 mt-1.5">성함을 입력해 주세요.</p>
+                            </div>
+                            <div>
+                                <label for="res-phone" class="block text-sm font-semibold text-espresso-800 mb-2">연락처 <span class="text-sand-dark">*</span></label>
+                                <input type="tel" id="res-phone" placeholder="예: 010-1234-5678"
+                                       class="w-full px-4 py-3.5 rounded-xl bg-beige-50 border border-espresso/15 focus:outline-none focus:ring-2 focus:ring-forest text-sm transition-shadow">
+                                <p id="err-phone" class="hidden text-xs text-red-600 mt-1.5">올바른 연락처를 입력해 주세요.</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                            <div>
+                                <label for="res-date" class="block text-sm font-semibold text-espresso-800 mb-2">날짜 <span class="text-sand-dark">*</span></label>
+                                <input type="date" id="res-date"
+                                       class="w-full px-4 py-3.5 rounded-xl bg-beige-50 border border-espresso/15 focus:outline-none focus:ring-2 focus:ring-forest text-sm transition-shadow">
+                            </div>
+                            <div>
+                                <label for="res-time" class="block text-sm font-semibold text-espresso-800 mb-2">시간 <span class="text-sand-dark">*</span></label>
+                                <select id="res-time" class="w-full px-4 py-3.5 rounded-xl bg-beige-50 border border-espresso/15 focus:outline-none focus:ring-2 focus:ring-forest text-sm transition-shadow">
+                                    <option value="10:30">10:30</option>
+                                    <option value="11:30">11:30</option>
+                                    <option value="13:00">13:00</option>
+                                    <option value="14:30" selected>14:30</option>
+                                    <option value="16:00">16:00</option>
+                                    <option value="17:30">17:30</option>
+                                    <option value="19:00">19:00</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="res-guests" class="block text-sm font-semibold text-espresso-800 mb-2">인원수 <span class="text-sand-dark">*</span></label>
+                                <select id="res-guests" class="w-full px-4 py-3.5 rounded-xl bg-beige-50 border border-espresso/15 focus:outline-none focus:ring-2 focus:ring-forest text-sm transition-shadow">
+                                    <option value="1명">1명</option>
+                                    <option value="2명" selected>2명</option>
+                                    <option value="3명">3명</option>
+                                    <option value="4명">4명</option>
+                                    <option value="5~6명">5~6명</option>
+                                    <option value="7명 이상 (단체)">7명 이상 (단체)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="res-note" class="block text-sm font-semibold text-espresso-800 mb-2">요청사항 (선택)</label>
+                            <textarea id="res-note" rows="3" placeholder="창가 좌석 희망, 알레르기 안내, 아기 의자 필요 여부 등"
+                                      class="w-full px-4 py-3.5 rounded-xl bg-beige-50 border border-espresso/15 focus:outline-none focus:ring-2 focus:ring-forest text-sm resize-none transition-shadow"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 rounded-full bg-forest text-beige font-semibold text-[15px] tracking-wide hover:bg-forest-900 transition-all duration-300 shadow-soft hover:shadow-lg hover:-translate-y-0.5 mt-2">
+                            예약 신청 완료하기
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. 푸터 (4열 데스크톱 레이아웃) -->
+    <footer class="bg-espresso-900 text-beige-200/80 py-16 border-t border-sand/15">
+        <div class="max-w-desktop mx-auto px-8 lg:px-12 xl:px-16">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 pb-12 border-b border-beige/10">
+                <!-- 1열: 브랜드 요약 -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-full bg-sand text-espresso-900 flex items-center justify-center font-display font-bold text-lg">A</span>
+                        <span class="font-display font-bold text-2xl tracking-[0.12em] text-beige">ATELIER ROOM</span>
+                    </div>
+                    <p class="text-sm text-beige-200/70 leading-relaxed">
+                        매일 아침 소량으로 로스팅한 스페셜티 커피와 24시간 천연 발효종 베이커리가 머무는 도심 속 휴식 공간입니다.
+                    </p>
+                </div>
+
+                <!-- 2열: 빠른 링크 -->
+                <div>
+                    <h4 class="text-sm font-bold tracking-[0.16em] text-sand uppercase mb-5">Quick Links</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#story" class="hover:text-beige transition-colors">브랜드 스토리</a></li>
+                        <li><a href="#menu" class="hover:text-beige transition-colors">시그니처 메뉴</a></li>
+                        <li><a href="#space" class="hover:text-beige transition-colors">공간 소개</a></li>
+                        <li><a href="#reservation" class="hover:text-beige transition-colors">예약 안내</a></li>
+                    </ul>
+                </div>
+
+                <!-- 3열: 영업시간 -->
+                <div>
+                    <h4 class="text-sm font-bold tracking-[0.16em] text-sand uppercase mb-5">Opening Hours</h4>
+                    <ul class="space-y-2.5 text-sm text-beige-200/75">
+                        <li class="flex justify-between"><span>화요일 – 금요일</span><span class="text-beige">10:00 – 21:30</span></li>
+                        <li class="flex justify-between"><span>토요일 – 일요일</span><span class="text-beige">10:00 – 22:00</span></li>
+                        <li class="flex justify-between"><span>월요일</span><span class="text-sand-light">정기 휴무</span></li>
+                        <li class="text-xs text-beige-300/60 pt-1">라스트 오더는 마감 30분 전입니다.</li>
+                    </ul>
+                </div>
+
+                <!-- 4열: 연락처 및 SNS -->
+                <div>
+                    <h4 class="text-sm font-bold tracking-[0.16em] text-sand uppercase mb-5">Contact & SNS</h4>
+                    <div class="space-y-2 text-sm text-beige-200/75 mb-6">
+                        <p>02-1234-5678</p>
+                        <p>hello@atelierroom.kr</p>
+                        <p>서울시 성동구 서울숲2길 42-1</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <a href="#hero" aria-label="Instagram" class="w-10 h-10 rounded-full bg-beige/10 hover:bg-sand hover:text-espresso-900 flex items-center justify-center transition-colors">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        </a>
+                        <a href="#hero" aria-label="YouTube" class="w-10 h-10 rounded-full bg-beige/10 hover:bg-sand hover:text-espresso-900 flex items-center justify-center transition-colors">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                        </a>
+                        <a href="#hero" aria-label="Blog" class="w-10 h-10 rounded-full bg-beige/10 hover:bg-sand hover:text-espresso-900 flex items-center justify-center transition-colors font-bold text-xs">
+                            N
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-beige-300/60 gap-4">
+                <p>© 2026 ATELIER ROOM. All rights reserved.</p>
+                <div class="flex items-center gap-6">
+                    <a href="#hero" class="hover:text-beige transition-colors">개인정보처리방침</a>
+                    <a href="#hero" class="hover:text-beige transition-colors">이용약관</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 예약 완료 확인 모달창 -->
+    <div id="confirm-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-espresso-900/65 backdrop-blur-sm p-6">
+        <div class="bg-beige rounded-[2rem] max-w-md w-full p-10 text-center shadow-2xl border border-sand/40 transform transition-all">
+            <div class="w-16 h-16 rounded-full bg-forest/10 text-forest flex items-center justify-center mx-auto mb-5">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-espresso-900 mb-2">예약 신청이 완료되었습니다</h3>
+            <p id="modal-summary" class="text-sm text-espresso-600 leading-relaxed mt-3 mb-7"></p>
+            <button id="modal-close-btn" type="button" class="w-full py-3.5 rounded-full bg-forest text-beige text-sm font-semibold hover:bg-forest-900 transition-colors">
+                확인
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript 인터랙션 -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. 스크롤 시 헤더 배경/그림자 강조
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 40) {
+                    navbar.classList.add('shadow-soft', 'bg-beige/95');
+                } else {
+                    navbar.classList.remove('shadow-soft', 'bg-beige/95');
+                }
+            });
+
+            // 2. 스크롤 리빌(Reveal) 애니메이션
+            const revealElements = document.querySelectorAll('.reveal');
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            revealElements.forEach(el => revealObserver.observe(el));
+
+            // 3. 시그니처 메뉴 카테고리 실시간 필터링
+            const filterTabs = document.querySelectorAll('.menu-tab');
+            const menuCards = document.querySelectorAll('.menu-card');
+
+            filterTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const filter = tab.getAttribute('data-filter');
+
+                    filterTabs.forEach(t => {
+                        t.classList.remove('bg-forest', 'text-beige', 'shadow-sm');
+                        t.classList.add('bg-beige-50', 'text-espresso-700', 'border', 'border-espresso/15');
+                    });
+                    tab.classList.add('bg-forest', 'text-beige', 'shadow-sm');
+                    tab.classList.remove('bg-beige-50', 'text-espresso-700', 'border', 'border-espresso/15');
+
+                    menuCards.forEach(card => {
+                        const category = card.getAttribute('data-category');
+                        if (filter === 'all' || category === filter) {
+                            card.classList.remove('hidden');
+                        } else {
+                            card.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+
+            // 4. 예약 날짜 기본값을 오늘로 설정
+            const dateInput = document.getElementById('res-date');
+            if (dateInput) {
+                const today = new Date().toISOString().split('T')[0];
+                dateInput.value = today;
+                dateInput.min = today;
+            }
+
+            // 5. 예약 폼 유효성 검사 및 확인 모달
+            const reservationForm = document.getElementById('reservation-form');
+            const nameInput = document.getElementById('res-name');
+            const phoneInput = document.getElementById('res-phone');
+            const errName = document.getElementById('err-name');
+            const errPhone = document.getElementById('err-phone');
+            const confirmModal = document.getElementById('confirm-modal');
+            const modalSummary = document.getElementById('modal-summary');
+            const modalCloseBtn = document.getElementById('modal-close-btn');
+
+            reservationForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                let isValid = true;
+
+                // 이름 검증
+                if (!nameInput.value.trim()) {
+                    errName.classList.remove('hidden');
+                    isValid = false;
+                } else {
+                    errName.classList.add('hidden');
+                }
+
+                // 연락처 검증 (숫자 9자리 이상)
+                const phoneDigits = phoneInput.value.replace(/[^0-9]/g, '');
+                if (phoneDigits.length < 9) {
+                    errPhone.classList.remove('hidden');
+                    isValid = false;
+                } else {
+                    errPhone.classList.add('hidden');
+                }
+
+                if (!isValid) return;
+
+                const name = nameInput.value.trim();
+                const date = dateInput.value;
+                const time = document.getElementById('res-time').value;
+                const guests = document.getElementById('res-guests').value;
+
+                modalSummary.innerHTML = `<strong class="text-forest">${name}</strong>님, <strong>${date} ${time}</strong> (${guests}) 예약 신청이 정상적으로 접수되었습니다.<br>담당자 확인 후 문자로 확정 안내를 드리겠습니다.`;
+                confirmModal.classList.remove('hidden');
+                confirmModal.classList.add('flex');
+
+                reservationForm.reset();
+                if (dateInput) {
+                    dateInput.value = new Date().toISOString().split('T')[0];
+                }
+            });
+
+            function closeModal() {
+                confirmModal.classList.add('hidden');
+                confirmModal.classList.remove('flex');
+            }
+
+            modalCloseBtn.addEventListener('click', closeModal);
+            confirmModal.addEventListener('click', (e) => {
+                if (e.target === confirmModal) closeModal();
+            });
+        });
+    </script>
+</body>
+</html>
